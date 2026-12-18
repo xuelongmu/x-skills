@@ -1,0 +1,4 @@
+interface:
+  display_name: "Self Review"
+  short_description: "Assess your own change before engineering review"
+  default_prompt: "Use $self-review to assess the current change before review, fix what is clearly in scope, and list open design questions."
