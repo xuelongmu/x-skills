@@ -22,9 +22,12 @@ engineer, each with a recommendation.
 2. Read the repository's agent and contributor guidance: `AGENTS.md`,
    `CLAUDE.md`, contribution docs, the PR template and the relevant design
    records. Their rules override the checks below.
-3. Inventory the change. Diff it against the merge base, then list every new
-   table, column, enum value, route, tool or argument, permission, setting,
-   page, event type, timer, background loop and utility module.
+3. Inventory the change against its own base. That is the default branch, the
+   layer below in a stack, or the last reviewed commit after a review. Run
+   `git diff --stat $(git merge-base <base> HEAD)`, which includes uncommitted
+   edits, and `git status --short` for untracked files. List every new table,
+   column, enum value, route, tool or argument, permission, setting, page,
+   event type, timer, background loop and utility module.
 4. Apply the [checks](references/checks.md) to that inventory. Record what you
    checked and what you found. A check you couldn't run is "not checked", not
    "passed".
@@ -73,9 +76,10 @@ idempotency. If removing something would weaken one of these, ask instead.
 
 ## After a review
 
-Reply to each review thread, saying what changed or why it didn't. Apply each
-fix to sibling sites and overlapping PRs too. Then run this skill again on the
-diff since the last review.
+When you're asked to address a review, reply to each thread, saying what
+changed or why it didn't. Apply each fix to sibling sites in this change. Name
+other open PRs that need the same fix, and change them only when asked. Then
+run this skill again on the diff since the last review.
 
 ## Report
 
