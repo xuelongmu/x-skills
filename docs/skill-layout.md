@@ -1,6 +1,6 @@
 # Skill source layout
 
-All nine skills live once under `.agents/skills/<skill>/`. Codex discovers
+All seven skills live once under `.agents/skills/<skill>/`. Codex discovers
 that tree directly; the `npx skills` installer exposes complete directories to
 Claude Code through symlinks or Windows junctions. There are no checked-in host
 links or duplicated implementations.
@@ -8,9 +8,8 @@ links or duplicated implementations.
 ## Storage and installation contract
 
 Use `npx skills` for installation, refresh, migration, and removal, following the
-[README](../README.md). The update command updates the complete selected scope,
-including other sources; it reports new skills without installing them and
-offers removal of upstream deletions.
+[README](../README.md).
+Use the source filter shown there to scope updates.
 
 The canonical directory is `.agents/skills` for project scope or
 `~/.agents/skills` for global scope. Host links must include references, scripts,
@@ -19,14 +18,11 @@ used by another host.
 
 This topology was checked against `vercel-labs/skills` 1.5.23 at
 [revision 435076e](https://github.com/vercel-labs/skills/tree/435076e78988e1e6ec40d00b0b1d76bdbbc5419a).
-When installing `publish`, select `land` in the same scope because the installer
-does not automatically resolve sibling dependencies.
 
 ## Ownership audit
 
 | Skills | Canonical ownership |
 | --- | --- |
-| publish, land | Both share PR publication guidance. Only `land` uses the watcher and merges on request. Standalone autofix depends on host capabilities. |
 | review-change, review-complexity | Change readiness and overengineering remain separate capabilities; specialist references are conditional. |
 | design-architecture, review-architecture | Design generation and assessment remain separate. Optional sibling routing has a direct-analysis fallback. |
 | capture-learning, steward-research | Verified reusable knowledge and reproducible research have distinct destinations and evidence requirements. |
@@ -41,25 +37,17 @@ it does not waive required evidence or authorization.
 
 ## Bundled resources
 
-- `land/references/pr-workflow.md` owns publication and maintenance mechanics.
-  `publish` links to it relative to its active directory.
-  Repository merge/rebase conventions are shared across hosts.
-- `land/scripts/land_watch.py` remains the deterministic PR watcher.
-  `land/references/watcher.md` defines its invocation and readiness contract.
-- `land/references/slack.md` loads only for requested PR sharing.
 - Architecture decision surfaces, consequence analysis, review lenses, learning
   destination routing, and review complexity references are optional detail.
   Duplicate project-invariant catalogs and mandatory report templates were removed.
 
-Resolve all resources relative to the active skill directory. Run the watcher
-from the target PR repository so its checkout context is correct. Store
+Resolve all resources relative to the active skill directory. Store
 executable helpers in `scripts/` and product metadata in `agents/openai.yaml`.
 Every `SKILL.md` uses only Agent Skills standard frontmatter.
 
 ## Validation
 
-Repository tests cover skill metadata, source layout, bundled-resource links, and
-watcher behavior. Installation, updates, host links, and removal belong to
+Repository tests cover skill metadata, source layout, and bundled-resource links. Installation, updates, host links, and removal belong to
 `npx skills`; this repository does not maintain an installer lifecycle test.
 Review installation and migration guidance for accuracy without locking its
 wording or command formatting in tests.
@@ -82,15 +70,13 @@ types that it does not enforce, canonical source ownership, and Codex
 To run only the upstream validator for one skill:
 
 ```bash
-uv run --no-project --with-requirements tests/requirements.txt skills-ref validate .agents/skills/publish
+uv run --no-project --with-requirements tests/requirements.txt skills-ref validate .agents/skills/review-change
 ```
 
 This standalone command does not run the local checks described above.
 
-The resource audit checks relative links, including sibling links under a relocated
-installation. It does not enforce prose, report headings, or a fixed process.
-The watcher tests retain executable coverage of feedback, CI, selected-host
-identity, changed heads, and terminal states.
+The resource audit relocates each skill on its own and checks relative links.
+Optional skills may deepen an assessment, but no installation requires a sibling.
 
 Use the [evaluation scenarios](skill-evaluation.md) for instruction behavior.
 Compare completion, scope, unnecessary questions and checks, and justified

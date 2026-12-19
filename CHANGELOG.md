@@ -9,9 +9,18 @@ these are not versioned releases. For current installation instructions, see the
 
 ### Removed
 
-- Retired `babysit` for Claude Code and Codex. Use native autofix where
-  available for CI and review fixes. `land` retains its watcher and merge checks.
-  Follow the [refresh instructions](README.md#refresh) to remove existing installations.
+- Retired `babysit`, `publish`, and `land` on both hosts, including the PR
+  watcher and Slack sharing workflow. Remove retired installations with
+  [the skills CLI](README.md#remove-or-migrate-a-legacy-installation).
+
+### Skill guidance
+
+- Architecture design identifies what would reverse a recommendation.
+  Architecture and change reviews challenge implied commitments and suspected
+  defects against the evidence.
+- Coordination checks work across owner boundaries. Learning capture targets
+  credible recurrence risks. Research handoffs distinguish reproducibility
+  from evidence for a comparison.
 
 ## 2026-12-18
 
