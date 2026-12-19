@@ -50,6 +50,8 @@ it does not waive required evidence or authorization.
 - Architecture decision surfaces, consequence analysis, review lenses, learning
   destination routing, and review complexity references are optional detail.
   Duplicate project-invariant catalogs and mandatory report templates were removed.
+- `review-complexity/references/comparative-review.md` applies only to comparisons
+  of implementations of the same requirement. Both hosts use the same guidance.
 
 Resolve all resources relative to the active skill directory. Run the watcher
 from the target PR repository so its checkout context is correct. Store

@@ -7,6 +7,12 @@ these are not versioned releases. For current installation instructions, see the
 
 ## 2026-12-19
 
+### Changed
+
+- `review-complexity` can compare implementations of the same requirement.
+  It distinguishes shared design problems from candidate-specific defects
+  and checks whether duplicated data protects recovery.
+
 ### Removed
 
 - Retired `babysit` for Claude Code and Codex. Use native autofix where
