@@ -1,57 +1,40 @@
 ---
 name: design-architecture
-description: Explore consequential choices in system boundaries, ownership, durable state, execution, or public contracts before implementation. Use when important choices remain open, not for routine implementation planning.
+description: Recommend a direction when system ownership, durable state, execution, or a public contract is still open. Use for consequential choices before implementation. Route critique of an existing proposal to review-architecture when available.
 ---
 
 # Design architecture
 
-Recommend a repository-grounded architecture for the decision the user needs to
-make. Expose expensive commitments, credible alternatives, and the evidence that
-could change the recommendation.
+Start with the decision that becomes expensive to undo. What will a caller,
+operator, or stored record depend on after the first write or rollout? Separate
+that commitment from implementation details that can change later.
 
-Read the relevant current system and its accepted constraints before proposing
-a replacement. Separate verified facts, uncertain claims, and choices requiring
-judgment. Check current primary sources when platform guarantees determine
-feasibility; familiarity is not evidence of an external contract.
+Ground the choice in current behavior, accepted decisions, and the user's
+constraints. Trace who can write the relevant state and who must read it later.
+Verify decisive platform guarantees against current primary sources. Label
+assumptions and distinguish observed paths from proposed ones in any diagram.
 
-## Compare consequential choices
+## Find what changes the answer
 
-Identify the source of truth, write ownership, boundaries, and public or durable
-contracts affected. Include the status quo or an incremental change when viable.
-Compare materially different architectures only when such alternatives exist;
-different libraries inside one ownership model are implementation variants.
-Do not invent alternatives to fill a quota.
+Compare credible options, including keeping the existing design when viable.
+Follow the same distinguishing event through each, such as retry after a lost
+acknowledgement or rollback after a partial migration. Explain what survives,
+who recovers, and which decisions would require changing existing data or clients.
+Use [decision surfaces](references/decision-surfaces.md) for unfamiliar boundaries
+or [consequence analysis](references/consequence-analysis.md) for deeper comparisons.
 
-Trace the failure, evolution, migration, and recovery scenarios that distinguish
-the options. Preserve declared project invariants without importing a universal
-checklist of products or platforms. Ground quantitative claims in measurements,
-targets, or labeled assumptions.
+If an unknown could reverse the recommendation, identify the cheapest way to
+resolve it and say which result favors which option. Run proportionate checks
+within scope. A policy choice belongs to its owner. An experiment cannot decide
+which guarantee the product owes its users.
 
-Consult [decision surfaces](references/decision-surfaces.md) for unfamiliar
-territory or overlooked commitments, and
-[consequence analysis](references/consequence-analysis.md) when comparing
-failure or migration behavior needs more structure. Neither is a mandatory form.
+## Recommend a direction
 
-Recommend a direction and explain its dominant trade-offs, accepted complexity,
-reversibility, and invalidating assumptions. When the user cannot evaluate an
-unfamiliar area, supply grounded options and a recommended default rather than
-asking them to invent domain facts.
+Give a default, its cost, and the first reversible step. Explain what would force
+a different choice. Omit artificial alternatives and speculative scale claims.
+Use the repository's format when applicable.
 
-## Deliver the decision
-
-Use the repository's existing format if one applies; otherwise return a concise
-brief covering the decision, evidence, alternatives, recommendation, and open
-proofs or judgments. Omit sections that do not help the decision.
-
-Use a diagram when it clarifies ownership, failure paths, or migration.
-Distinguish observed behavior from proposals and assumptions.
-
-A design-only request ends with the brief. Do not mark a proposal or ADR accepted
-on the user's behalf. If implementation is also requested or an approved
-direction already exists, continue the authorized work; ask only about material
-unresolved choices. Use the repository's ADR process when recording an accepted
-durable decision, without inventing a new documentation hierarchy.
-
-For critique of an existing proposal, use `review-architecture` when available
-or perform the requested assessment directly. Missing sibling skills do not
-block useful work.
+A design request ends with the recommendation. Leave acceptance to the decision
+owner and follow the repository's ADR process for authorized records. Continue
+into implementation only when requested. If asked to assess a proposal and the
+review skill is unavailable, assess it directly.

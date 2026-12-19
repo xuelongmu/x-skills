@@ -1,55 +1,40 @@
 ---
 name: steward-research
-description: Audit or organize research work for reproducibility or handoff through provenance, experiment records, artifact separation, and reusable tooling. Use when preserving or assessing reproducible research is an outcome, not for ordinary fact-finding, product testing, or running an existing benchmark alone.
+description: Audit or prepare research for reproduction and handoff. Use when provenance, experimental validity, or preserving results is an outcome. Skip ordinary fact-finding, product testing, and benchmark execution alone.
 ---
 
 # Steward research
 
-This can support an experiment's provenance or handoff phase when that work is
-needed. The domain protocol still owns experiment design and execution; a test
-run does not by itself call for a research-repository audit or reorganization.
+Start with the claim another person needs to verify. An audit is inspect-only.
+Preserve unfinished work. Do not infer permission to rerun costly experiments,
+delete artifacts, stop processes, or upload data.
 
-Preserve the user's data and unfinished work while producing the requested audit,
-organization, or handoff. An audit is inspect-only. Do not infer permission to
-rerun costly experiments, delete artifacts, stop processes, or upload data.
+## Trace the result
 
-## Reproducible evidence
+Use existing records to connect the claim to its inputs, run, and outputs.
+Keep enough detail for another person to repeat the relevant step.
 
-Use existing research records and conventions. Record the details needed to
-reproduce or interpret each meaningful result:
+- Identify input versions, provenance, access restrictions, and split.
+- Link code revision, environment, command, configuration, seeds, and any
+  reused checkpoint or cache to the output it actually produced.
+- Inspect representative outputs and diagnostics. Retain units, uncertainty,
+  failures, and excluded observations with reasons.
 
-- objective, status, and next action;
-- input identity and provenance, access or license constraints;
-- code revision, environment, configuration, seeds, and data split;
-- exact command, reused artifacts or caches, and the variable changed;
-- results with units, diagnostics, uncertainty, and artifact locations.
+For a comparison, check what varied besides the claimed intervention. A changed
+split or a warm cache can invalidate attribution even when both runs completed.
+State what the observations still support and the smallest controlled repeat
+that could settle the claim. Keep negative results. Append corrections and treat
+post-result methodology changes as new experiments.
 
-Distinguish observations, inferences, and proxies. Preserve negative results and
-append corrections when they affect later interpretation. Methodology changes
-made after seeing results are new experiments.
+## Prepare the handoff
 
-For ablations, keep claimed controls fixed. A successful exit is not scientific
-evidence: inspect relevant diagnostics and representative output, and label
-partial, invalid, or unverified results accurately.
+Follow repository conventions for source, configuration, and canonical fixtures.
+Keep restricted data, generated media, weights, and caches separate. Record
+retrieval instructions without committing secrets or private machine paths.
+When promoting reusable tooling, validate inputs before costly work, protect
+existing outputs, record transformations, and test fragile conversions.
 
-## Source and artifacts
-
-Keep reusable source, configuration, and documentation distinct from datasets,
-weights, caches, checkpoints, and generated media. Follow repository policy for
-canonical fixtures; otherwise keep artifacts in ignored scratch space and record
-their locations. Do not commit credentials, private machine paths, or restricted
-assets. Upload only within the user's authorization and applicable data policy.
-
-Promote a helper when it is reusable: use explicit inputs, configurable paths,
-input validation before costly work, and a manifest for data transformations.
-Preserve overwrite protections. Test fragile transforms at their behavioral seam.
-
-## Handoff
-
-Verify the evidence needed for the requested handoff without rerunning the full
-research program by default. Distinguish configuration checks, smoke tests, and
-actual experiment reproduction.
-
-Report reproducible results, the intended contribution, excluded local work,
-pending experiments, and next action. Use the repository's publishing workflow
-only when publication is requested.
+Distinguish locating an artifact, checking configuration, passing a smoke test,
+and independently reproducing a result. Report the strongest verified claim,
+where the evidence lives, excluded work, and the next useful action. Follow the
+repository's publication process only when requested.

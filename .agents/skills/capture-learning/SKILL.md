@@ -1,51 +1,33 @@
 ---
 name: capture-learning
-description: Preserve a verified, reusable engineering learning in its owning repository authority. Use when asked to capture a learning, or after a solved problem reveals a non-obvious constraint worth preserving to prevent recurrence; not for routine fixes, status summaries, or unresolved theories.
+description: Preserve a verified constraint likely to be missed again when asked to capture a lesson or when prevention is part of the requested fix. Skip routine summaries and speculative diagnoses.
 ---
 
 # Capture a verified learning
 
-Make a durable change that helps prevent rediscovery or recurrence.
-Capture only what the evidence establishes: the cause or constraint, why the
-resolution works, and its verified scope. An unresolved hypothesis does not
-become a rule merely because it motivated a successful-looking fix.
+What future action should change, and where would someone make the same mistake?
+Look for a credible repeat path, such as another caller, a tempting shortcut, or
+an infrequent recovery step. A difficult investigation alone is a poor reason
+to add a permanent rule.
 
-Search existing guidance and enforcement before adding content. Reuse the
-investigation already completed; consult code, tests, or history only to resolve
-gaps or contradictions relevant to the learning.
+Separate the observed failure from its explanation. Use a reproducer, contract,
+or before-and-after evidence to establish the narrowest reliable constraint.
+If the cause is uncertain, a verified symptom may still justify a regression
+test. Leave the theory out and name the observation that would distinguish it.
 
-A durable change is worthwhile when recurrence is plausible, rediscovery is
-expensive, the constraint is non-obvious, or an existing safeguard or instruction
-is missing or misleading. Otherwise explain briefly why nothing was captured.
+## Choose one owner
 
-## Put it where future work needs it
+Check what already protects that path. A test that would fail on the old behavior
+can be the entire capture. If a gap remains, strengthen the owning test, contract,
+runbook, or skill. Consult [destination routing](references/destination-routing.md)
+when ownership is unclear. Preserve accepted decision history.
 
-Update the authority that owns the behavior. A regression test may be the entire
-capture. Use [destination routing](references/destination-routing.md) only when
-ownership is unclear. Prefer an existing rule, contract, runbook, or skill over
-a parallel archive. Follow the repository's ADR process for architectural
-decisions and preserve accepted history.
+Record only what someone needs to act safely, including scope and evidence.
+Keep sensitive inputs out. If the signal is noisy, explain its limits and who
+can resolve any material gap. Scheduling automation needs a stable signal and
+explicit authorization.
 
-Write the invariant, scope, safe behavior, and the evidence or enforcement that
-supports it. Include rejected alternatives only when someone is likely to retry
-them. Omit debugging chronology, generic advice, sensitive payloads, and
-unverified claims.
-
-For recurring problems, identify a repeatable regression signal and an executable
-guard when useful; the same test can serve both roles. State material limits on
-the signal. If work remains, identify a useful bounded follow-up and the person
-or process responsible for it. Include these only when they change future action.
-
-Include a visual in the owning document only when it helps future readers
-understand the constraint.
-
-A repeatable check does not by itself justify automation. Creating recurring
-workflows requires an explicit request, a stable signal, and scoped authority.
-
-Validate the changed authority with relevant repository checks and correct
-directly affected stale references. Report broader unrelated cleanup separately.
-Capturing authorizes the in-scope local knowledge or safeguard change; commits,
-publication, external records, and unrelated cleanup need their own authorization.
-
-Return what was learned, where it was captured, and material evidence or limits.
-If no durable change qualifies, say so without manufacturing a receipt or file.
+Stay within the requested write scope. In a review or advice-only task, describe
+the proposed safeguard without editing. Do not infer permission for commits,
+external records, or unrelated cleanup. Validate any change at its owner.
+Report the safeguard and evidence, or why no durable change is warranted.

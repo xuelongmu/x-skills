@@ -8,25 +8,15 @@ See the [changelog](CHANGELOG.md) for additions, behavior changes, and removals.
 
 | Skill | What it does | Claude Code | Codex | Source |
 |---|---|---|---|---|
-| publish | Publish intended changes to a new or existing PR | `/publish` | `publish` | canonical |
-| land | Carry requested landing through merge, or handle requested PR sharing to Slack | `/land` | `land` | canonical |
-| orchestrate | Lead delegated tasks and workers toward a shared outcome | `/orchestrate` | `orchestrate` | canonical |
-| steward-research | Audit or organize research for reproducibility and handoff | `/steward-research` | `steward-research` | canonical |
-| capture-learning | Preserve a verified reusable constraint worth retaining to prevent recurrence | `/capture-learning` | `capture-learning` | canonical |
+| orchestrate | Coordinate owners and verify that their work fits together | `/orchestrate` | `orchestrate` | canonical |
+| steward-research | Trace claims to experiments and identify limits on reproduction | `/steward-research` | `steward-research` | canonical |
+| capture-learning | Prevent a verified problem from recurring at its source | `/capture-learning` | `capture-learning` | canonical |
 | review-change | Review a change or PR in a dedicated review phase against intent, design, and verification | `/review-change` | `review-change` | canonical |
 | review-complexity | Audit or simplify overengineering, including complexity accumulating through review fixes | `/review-complexity` | `review-complexity` | canonical |
 | design-architecture | Explore consequential system choices and recommend a repo-grounded architecture before implementation | `/design-architecture [decision]` | `design-architecture` | canonical |
-| review-architecture | Review a design proposal or ADR draft and return an evidence-backed architecture verdict | `/review-architecture [artifact]` | `review-architecture` | canonical |
+| review-architecture | Assess implied commitments and risks before accepting a proposal | `/review-architecture [artifact]` | `review-architecture` | canonical |
 
-- `publish` stops after creating or updating the PR. Install `land` in the same
-  scope for its shared PR workflow. The CLI does not install dependencies
-  automatically.
-- For CI fixes and review feedback without merging, use your host's native
-  autofix feature where available or ask the agent to handle the specific fixes.
-- `land` can publish a missing PR. Only a landing request authorizes merging.
-- `land` includes the former `publish-slack` workflow. Ask it to share the PR in
-  Slack to create a draft with the Vercel preview; ask explicitly to send when
-  a draft is not desired.
+Each skill can be installed independently.
 
 ## Setup
 
@@ -52,18 +42,15 @@ after installation.
 
 ### Refresh
 
-Refresh installed skills and reconcile upstream deletions with:
+Update installed skills from this repository in the intended scope.
 
 ```bash
-npx skills@latest update
+npx skills@latest update --source xuelongmu/x-skills
 ```
 
-Choose the project, global, or combined scope when prompted, and confirm removal
-of skills deleted upstream. The update command has no repository filter, so it
-can update skills installed from other sources in the selected scope. It reports
-new skills without installing them. To opt into a newly reported skill, run the
-installer from the **Install** section again and select that skill. Restart each
-selected agent after the refresh.
+Use `--global` for a global installation. For retired entries still present,
+follow the removal steps below. Use **Install** to add new skills. Restart
+the selected agents after refreshing.
 
 ### Remove or migrate a legacy installation
 
@@ -86,12 +73,8 @@ For a legacy installation, move any source checkout outside the agent's managed
 skills directory before removal. The CLI handles managed copies and links
 without deleting link targets. Then reinstall with the command in **Install**.
 
-The `land` watcher is bundled at `scripts/land_watch.py`. Skills resolve bundled
-resources relative to the active `SKILL.md`; run watcher commands from the PR
-repository so `gh` resolves the correct repository.
-
-See [the skill layout audit](docs/skill-layout.md) for migration scope,
-intentional exceptions, CLI constraints, and duplication counts.
+See the [skill layout audit](docs/skill-layout.md) for source ownership and
+validation.
 
 ## Design notes
 
@@ -99,29 +82,14 @@ Skills specify outcomes, meaningful constraints, and non-obvious operational
 knowledge. Agents choose the method and proportionate verification. Supporting
 references load only for the relevant mode or risk.
 
-- `publish` and `land` share publication and base synchronization guidance.
-  Only `land` uses the PR watcher to verify readiness before merging.
-- Required approvals, merge methods, and branch cleanup follow the target
-  repository and user on every host. Base synchronization preserves shared
-  history by default; an authorized rebase uses `--force-with-lease`.
-- The watcher keeps its 30-second polling and 15-minute feedback grace defaults.
-  Its [contract](.agents/skills/land/references/watcher.md) documents overrides,
-  exit codes, and the validated head that must be passed to merging.
-- When native autofix pushes a commit, `land` inspects the change and repeats
-  validation on the new head without starting a second fix loop.
-- Review and architecture skills preserve distinct user intents without
-  requiring a fixed series of passes or reports. Missing optional sibling skills
-  do not block assessment. Design recommendations do not create accepted ADRs.
-- `orchestrate` owns host-neutral coordination judgment: task boundaries,
-  dependencies, quiet progress handling, review scope, and checkpoint handoff.
-  The same source is intended for Claude Code, Codex, and other skill-capable
-  harnesses; it adapts to blocking, background, or non-resumable workers without
-  requiring a particular tool API. `agents/openai.yaml` is optional Codex UI
-  metadata, not an execution dependency. Other harnesses have not been runtime-tested.
-  The skill does not authorize delegation or external changes beyond the user's
-  request.
-- Reusable learnings belong in their owning test, contract, runbook, or skill.
-  Avoid general advice and duplicated rules.
+- Use design to choose an approach and architecture review to challenge a
+  proposal. A recommendation leaves acceptance with the decision owner.
+- Change review assesses readiness. Complexity review asks which parts of
+  the implementation the requirement actually needs.
+- Coordination keeps coupled decisions with one owner. Hosts supply the worker
+  mechanics and the user sets the scope of delegation.
+- A regression test can preserve a lesson on its own. Research handoffs must
+  distinguish recorded observations from reproducible conclusions.
 
 The review and learning workflows synthesize ideas from immutable snapshots of
 [Compound Engineering](https://github.com/everyinc/compound-engineering-plugin/tree/5f5bc6b96518c69decdec955b353f49631f921da),
