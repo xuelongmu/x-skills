@@ -5,6 +5,14 @@ entries under the current date. Backfilled entries use mainline commit dates;
 these are not versioned releases. For current installation instructions, see the
 [README](README.md#setup).
 
+## 2026-12-19
+
+### Changed
+
+- `review-complexity` can compare implementations of the same requirement.
+  It distinguishes shared design problems from candidate-specific defects
+  and checks whether duplicated data protects recovery.
+
 ## 2026-12-18
 
 ### Removed

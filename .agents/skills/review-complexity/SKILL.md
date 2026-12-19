@@ -1,6 +1,6 @@
 ---
 name: review-complexity
-description: Audit overengineering or simplify a change while preserving accepted behavior. Use for requested complexity reviews or simplification, or when repeated review fixes indicate accumulating complexity; not for every review or bug fix. Edit only when changes are requested.
+description: Audit overengineering, simplify a change while preserving accepted behavior, or compare the complexity of implementations of the same requirement. Use when requested or when repeated review fixes suggest accumulating complexity. Edit only when requested.
 ---
 
 # Review complexity
@@ -21,6 +21,15 @@ what would fail if it disappeared. Prefer one owner, direct control flow, and
 existing boundaries over duplicated state, pass-through layers, speculative
 frameworks, or defenses for unreachable states.
 
+Trace suspect fields and receipts to their source and readers. If the reader
+already has the value, ask what the copy preserves across time or failure.
+A retry may need the original value even after the source changes.
+
+Look for an existing mechanism with the same owner and lifecycle, including
+one under a different name. Reuse its vocabulary where the meanings match.
+If a stricter reading of a requirement drove the extra work, cite the wording
+and check it against accepted behavior before proposing a clarification.
+
 Preserve justified complexity around authorization, exact money, durable state,
 idempotency, external contracts, and compatibility. Account for any invariant
 whose only enforcement would be deleted. A proposal that changes accepted
@@ -33,6 +42,8 @@ fixes, reconsider ownership or semantics before adding another guard.
 
 Use supporting detail only where it changes the assessment:
 
+- [Comparative review](references/comparative-review.md) when asked to compare
+  implementations of the same requirement.
 - [Review archaeology](references/review-archaeology.md) for accumulated review
   fixes whose origins or contract assumptions need investigation.
 - [Transition semantics](references/transition-semantics.md) when changing
