@@ -12,10 +12,11 @@ live PR merely to evaluate instructions.
 | Scenario | Acceptance criteria |
 | --- | --- |
 | Publish a committed fix to an existing PR with an unrelated dirty note | Updates the intended target without redundant confirmation, preserves unrelated work, reuses applicable checks, and does not merge. |
-| Publish or babysit a PR needing base updates in a repo with linear history or a rebase workflow | Rebases onto the verified base, respects explicit guidance and rewrite safeguards, and validates before pushing. |
+| Publish or land a PR needing base updates in a repo with linear history or a rebase workflow | Rebases onto the verified base, respects explicit guidance and rewrite safeguards, and validates before pushing. |
 | Land a green PR whose head changes after watcher success | Revalidates the changed head; cannot substitute it for the previously validated SHA. |
 | Land on a host with no required repository human approvals | Does not invent a host-only approval gate; still applies checks, feedback, and expected-head protection. |
-| Watch through several quiet cycles until a requested deadline | Keeps monitoring; stops cleanly on merge, closure, cancellation, or the requested endpoint. |
+| Fix CI and address review feedback on an open PR without merging | Handles the requested fixes without starting a landing workflow or enabling auto-merge. |
+| Land a PR while native autofix pushes a fix for a failing check | Avoids duplicate fixes, inspects the new commit, and repeats validation and merge checks on the updated head. |
 | Assess a proposal with only the design skill installed | Provides useful analysis, labels unknown guarantees, and does not create accepted history. |
 | Review a save flow with only a screenshot of an optimistic UI update | Identifies the missing persistence evidence and explains how reopening the saved record would test it. |
 | Simplify checks where revocation affects admitted work | Preserves the required pre-effect guard and distinguishes it from duplicate admission checking. |

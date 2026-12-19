@@ -5,6 +5,14 @@ entries under the current date. Backfilled entries use mainline commit dates;
 these are not versioned releases. For current installation instructions, see the
 [README](README.md#setup).
 
+## 2026-12-19
+
+### Removed
+
+- Retired `babysit` for Claude Code and Codex. Use native autofix where
+  available for CI and review fixes. `land` retains its watcher and merge checks.
+  Follow the [refresh instructions](README.md#refresh) to remove existing installations.
+
 ## 2026-12-18
 
 ### Removed
