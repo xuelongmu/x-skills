@@ -1,6 +1,6 @@
 # Skill source layout
 
-All thirteen skills live once under `.agents/skills/<skill>/`. Codex discovers
+All ten skills live once under `.agents/skills/<skill>/`. Codex discovers
 that tree directly; the `npx skills` installer exposes complete directories to
 Claude Code through symlinks or Windows junctions. There are no checked-in host
 links or duplicated implementations.
@@ -27,13 +27,10 @@ The installer does not automatically resolve sibling dependencies: select
 | Skills | Canonical ownership |
 | --- | --- |
 | publish, babysit, land | Three user intents; shared PR operations and watcher contract belong to land. Only landing authorizes merge. |
-| browser-evidence | Evidence criteria are portable; the active host owns browser selection and tool protocols. Platform launchers are optional scripts. |
 | review-change, review-complexity | Change readiness and overengineering remain separate capabilities; specialist references are conditional. |
 | design-architecture, review-architecture | Design generation and assessment remain separate. Optional sibling routing has a direct-analysis fallback. |
 | capture-learning, steward-research | Verified reusable knowledge and reproducible research have distinct destinations and evidence requirements. |
 | orchestrate | One harness-independent workflow, adapting to blocking/background execution, context and workspace isolation, and resumable or one-shot workers. Optional Codex UI metadata contains no execution behavior; no separate host variants are needed. Cross-harness runtime validation remains outstanding. |
-| google-developer-style | A deliberate house style shared across hosts, with CC BY 4.0 attribution. |
-| show-me | Visual guidance and evidence labeling; the agent chooses valuable formats and detail. Callers retain scope and authority; the host supplies rendering capabilities. |
 
 `.codex/skills` and `.claude/skills` are empty. Add a real host-specific variant
 only when instructions or lifecycle meaningfully differ. Capability selection
@@ -50,14 +47,9 @@ it does not waive required evidence or authorization.
 - `land/scripts/land_watch.py` remains the deterministic PR watcher.
   `land/references/watcher.md` defines its invocation and readiness contract.
 - `land/references/slack.md` loads only for requested PR sharing.
-- `browser-evidence/scripts/launch-chrome.ps1` and `launch-chrome.sh` contain
-  the former inline fallback launchers. Browser fallbacks explain use and cleanup.
 - Architecture decision surfaces, consequence analysis, review lenses, learning
   destination routing, and review complexity references are optional detail.
   Duplicate project-invariant catalogs and mandatory report templates were removed.
-- `show-me` is an optional sibling for architecture, review, and learning skills,
-  not a bundled reference or required dependency. Callers explain directly when
-  it is absent; visual selection rules live only in `show-me`.
 
 Resolve all resources relative to the active skill directory. Run the watcher
 from the target PR repository so its checkout context is correct. Store
@@ -99,10 +91,6 @@ The resource audit checks relative links, including sibling links under a reloca
 installation. It does not enforce prose, report headings, or a fixed process.
 The watcher tests retain executable coverage of feedback, CI, selected-host
 identity, changed heads, and terminal states.
-
-After changing launcher code, validate shell syntax and exercise the launcher on
-its supported platform in task-local scratch space, verifying endpoint ownership
-and cleanup. A syntax check on a different OS is not runtime coverage.
 
 Use the [evaluation scenarios](skill-evaluation.md) for instruction behavior.
 Compare completion, scope, unnecessary questions and checks, and justified
