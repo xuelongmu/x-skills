@@ -9,7 +9,6 @@ See the [changelog](CHANGELOG.md) for additions, behavior changes, and removals.
 | Skill | What it does | Claude Code | Codex | Source |
 |---|---|---|---|---|
 | publish | Publish intended changes to a new or existing PR | `/publish` | `publish` | canonical |
-| babysit | Keep the PR ready without merging: fix CI, address review comments, and sync the base branch | `/babysit` | `babysit` | canonical |
 | land | Carry requested landing through merge, or handle requested PR sharing to Slack | `/land` | `land` | canonical |
 | orchestrate | Lead delegated tasks and workers toward a shared outcome | `/orchestrate` | `orchestrate` | canonical |
 | steward-research | Audit or organize research for reproducibility and handoff | `/steward-research` | `steward-research` | canonical |
@@ -19,14 +18,12 @@ See the [changelog](CHANGELOG.md) for additions, behavior changes, and removals.
 | design-architecture | Explore consequential system choices and recommend a repo-grounded architecture before implementation | `/design-architecture [decision]` | `design-architecture` | canonical |
 | review-architecture | Review a design proposal or ADR draft and return an evidence-backed architecture verdict | `/review-architecture [artifact]` | `review-architecture` | canonical |
 
-- `babysit` never merges, enables auto-merge, or deletes branches. `land` can
-  publish a missing PR and is the only skill that merges.
-- `publish` and `babysit` share operational references owned by `land`.
-  Base updates follow repository merge/rebase conventions.
-  Select `land` alongside either skill in the installer, in the same scope;
-  the CLI does not automatically install sibling dependencies.
-- Continuous `babysit` follows the requested duration or completion condition and
-  uses the current host's recurring facility. Quiet cycles do not end monitoring.
+- `publish` stops after creating or updating the PR. Install `land` in the same
+  scope for its shared PR workflow. The CLI does not install dependencies
+  automatically.
+- For CI fixes and review feedback without merging, use your host's native
+  autofix feature where available or ask the agent to handle the specific fixes.
+- `land` can publish a missing PR. Only a landing request authorizes merging.
 - `land` includes the former `publish-slack` workflow. Ask it to share the PR in
   Slack to create a draft with the Vercel preview; ask explicitly to send when
   a draft is not desired.
@@ -102,18 +99,16 @@ Skills specify outcomes, meaningful constraints, and non-obvious operational
 knowledge. Agents choose the method and proportionate verification. Supporting
 references load only for the relevant mode or risk.
 
-- `land` owns shared PR publication and maintenance operations, plus the
-  deterministic watcher. `publish` stops at publication; `babysit` maintains
-  readiness; only a landing request authorizes merging.
+- `publish` and `land` share publication and base synchronization guidance.
+  Only `land` uses the PR watcher to verify readiness before merging.
 - Required approvals, merge methods, and branch cleanup follow the target
   repository and user on every host. Base synchronization preserves shared
   history by default; an authorized rebase uses `--force-with-lease`.
 - The watcher keeps its 30-second polling and 15-minute feedback grace defaults.
   Its [contract](.agents/skills/land/references/watcher.md) documents overrides,
   exit codes, and the validated head that must be passed to merging.
-- Native autofix can own remediation without creating a second loop. Readiness
-  notifications use current-head evidence and monitor state, not bot reactions
-  or repository labels. A closed unmerged PR is terminal, not ready.
+- When native autofix pushes a commit, `land` inspects the change and repeats
+  validation on the new head without starting a second fix loop.
 - Review and architecture skills preserve distinct user intents without
   requiring a fixed series of passes or reports. Missing optional sibling skills
   do not block assessment. Design recommendations do not create accepted ADRs.

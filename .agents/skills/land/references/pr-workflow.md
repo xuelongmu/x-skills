@@ -1,8 +1,8 @@
 # Shared PR operations
 
-Read publication for a missing PR or a requested update; read maintenance when
-checks, feedback, or base state require work. The entrypoint decides whether to
-stop at publication, maintain readiness, or merge.
+Read publication for a missing PR or a requested update. During landing, read
+maintenance when checks, feedback, or base state require work. Only a landing
+request authorizes merging.
 
 ## Identity and scope
 

@@ -13,6 +13,12 @@ these are not versioned releases. For current installation instructions, see the
   It distinguishes shared design problems from candidate-specific defects
   and checks whether duplicated data protects recovery.
 
+### Removed
+
+- Retired `babysit` for Claude Code and Codex. Use native autofix where
+  available for CI and review fixes. `land` retains its watcher and merge checks.
+  Follow the [refresh instructions](README.md#refresh) to remove existing installations.
+
 ## 2026-12-18
 
 ### Removed

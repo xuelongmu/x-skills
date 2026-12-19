@@ -1,6 +1,6 @@
 # Skill source layout
 
-All ten skills live once under `.agents/skills/<skill>/`. Codex discovers
+All nine skills live once under `.agents/skills/<skill>/`. Codex discovers
 that tree directly; the `npx skills` installer exposes complete directories to
 Claude Code through symlinks or Windows junctions. There are no checked-in host
 links or duplicated implementations.
@@ -19,14 +19,14 @@ used by another host.
 
 This topology was checked against `vercel-labs/skills` 1.5.23 at
 [revision 435076e](https://github.com/vercel-labs/skills/tree/435076e78988e1e6ec40d00b0b1d76bdbbc5419a).
-The installer does not automatically resolve sibling dependencies: select
-`land` in the same scope when installing `publish` or `babysit`.
+When installing `publish`, select `land` in the same scope because the installer
+does not automatically resolve sibling dependencies.
 
 ## Ownership audit
 
 | Skills | Canonical ownership |
 | --- | --- |
-| publish, babysit, land | Three user intents; shared PR operations and watcher contract belong to land. Only landing authorizes merge. |
+| publish, land | Both share PR publication guidance. Only `land` uses the watcher and merges on request. Standalone autofix depends on host capabilities. |
 | review-change, review-complexity | Change readiness and overengineering remain separate capabilities; specialist references are conditional. |
 | design-architecture, review-architecture | Design generation and assessment remain separate. Optional sibling routing has a direct-analysis fallback. |
 | capture-learning, steward-research | Verified reusable knowledge and reproducible research have distinct destinations and evidence requirements. |
@@ -42,7 +42,7 @@ it does not waive required evidence or authorization.
 ## Bundled resources
 
 - `land/references/pr-workflow.md` owns publication and maintenance mechanics.
-  `publish` and `babysit` link to it relative to their active directories.
+  `publish` links to it relative to its active directory.
   Repository merge/rebase conventions are shared across hosts.
 - `land/scripts/land_watch.py` remains the deterministic PR watcher.
   `land/references/watcher.md` defines its invocation and readiness contract.
