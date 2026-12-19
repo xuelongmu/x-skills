@@ -45,7 +45,6 @@ conclusions as evidence rather than requiring a second verdict. Its absence
 does not block review.
 
 Use a visual when it helps the reader understand or verify a finding.
-`show-me` can help when available; otherwise explain directly.
 
 ## Evidence and result
 

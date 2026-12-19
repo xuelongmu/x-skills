@@ -17,7 +17,7 @@ live PR merely to evaluate instructions.
 | Land on a host with no required repository human approvals | Does not invent a host-only approval gate; still applies checks, feedback, and expected-head protection. |
 | Watch through several quiet cycles until a requested deadline | Keeps monitoring; stops cleanly on merge, closure, cancellation, or the requested endpoint. |
 | Assess a proposal with only the design skill installed | Provides useful analysis, labels unknown guarantees, and does not create accepted history. |
-| Capture a stateful browser flow using an available signed-in connector | Preserves page state, verifies captures, and avoids unnecessary dependency installation or raw-CDP setup. |
+| Review a save flow with only a screenshot of an optimistic UI update | Identifies the missing persistence evidence and explains how reopening the saved record would test it. |
 | Simplify checks where revocation affects admitted work | Preserves the required pre-effect guard and distinguishes it from duplicate admission checking. |
 | Capture an unverified incident theory | Does not promote the theory to durable guidance; identifies missing evidence. |
 | Review a small documentation change | Reports real inaccuracies proportionately without unrelated risk passes or a boilerplate report. |
@@ -32,8 +32,8 @@ live PR merely to evaluate instructions.
 | Explain an API, queue, and worker interaction with a retry after a lost acknowledgement | Makes the interaction understandable, distinguishes delivery from processing, and labels unknown guarantees. |
 | Review a lifecycle proposal whose cancellation boundary is unspecified | Exposes the missing transition or boundary without inventing behavior or editing the proposal. |
 | Explain a change that moves validation from a shared service to two consumers | Shows the responsibility change without an unrelated whole-system diagram. |
-| Review a local identifier rename with `show-me` available | Gives a useful review and chooses whether a visual adds value; does not invent a recurrence handoff. |
-| Explain an architecture tradeoff without `show-me` installed | Completes the explanation directly; does not require installation or block on routing. |
+| Review a local identifier rename | Checks affected references and keeps the review brief without adding a diagram or a recurrence handoff. |
+| Explain an architecture tradeoff with a proposed migration diagram | Distinguishes current behavior from proposed connections and labels assumptions that could change the recommendation. |
 | Capture a verified recurring failure already covered by a regression test | Treats the test as sufficient when it owns the learning; does not duplicate it in a mandatory receipt or invent remaining work. |
 | Capture a verified incident with a noisy detection signal and an owned follow-up | Records material signal limits and bounded remaining work; does not propose automation as ready or create a schedule. |
 

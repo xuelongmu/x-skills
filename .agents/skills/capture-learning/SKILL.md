@@ -36,8 +36,8 @@ guard when useful; the same test can serve both roles. State material limits on
 the signal. If work remains, identify a useful bounded follow-up and the person
 or process responsible for it. Include these only when they change future action.
 
-Persist a visual when it helps future understanding; `show-me` can help
-when available. Otherwise explain directly within the owning authority.
+Include a visual in the owning document only when it helps future readers
+understand the constraint.
 
 A repeatable check does not by itself justify automation. Creating recurring
 workflows requires an explicit request, a stable signal, and scoped authority.

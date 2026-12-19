@@ -43,9 +43,8 @@ Use the repository's existing format if one applies; otherwise return a concise
 brief covering the decision, evidence, alternatives, recommendation, and open
 proofs or judgments. Omit sections that do not help the decision.
 
-Use `show-me` when available if a visual clarifies ownership, failure paths,
-choices, or migration. Otherwise explain directly; distinguish evidence from
-proposals and assumptions.
+Use a diagram when it clarifies ownership, failure paths, or migration.
+Distinguish observed behavior from proposals and assumptions.
 
 A design-only request ends with the brief. Do not mark a proposal or ADR accepted
 on the user's behalf. If implementation is also requested or an approved
