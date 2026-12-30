@@ -15,6 +15,7 @@ See the [changelog](CHANGELOG.md) for additions, behavior changes, and removals.
 | capture-learning | Preserve a verified reusable constraint worth retaining to prevent recurrence | `/capture-learning` | `capture-learning` | canonical |
 | review-change | Review a change or PR in a dedicated review phase against intent, design, and verification | `/review-change` | `review-change` | canonical |
 | review-complexity | Audit or simplify overengineering, compare implementations of one requirement, or investigate complexity added by review fixes | `/review-complexity` | `review-complexity` | canonical |
+| self-review | Assess your own change before someone else reviews it, fix what is in scope, and raise open design choices as questions | `/self-review` | `self-review` | canonical |
 | design-architecture | Explore consequential system choices and recommend a repo-grounded architecture before implementation | `/design-architecture [decision]` | `design-architecture` | canonical |
 | review-architecture | Review a design proposal or ADR draft and return an evidence-backed architecture verdict | `/review-architecture [artifact]` | `review-architecture` | canonical |
 

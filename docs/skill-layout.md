@@ -1,9 +1,9 @@
 # Skill source layout
 
-All nine skills live once under `.agents/skills/<skill>/`. Codex discovers
-that tree directly; the `npx skills` installer exposes complete directories to
-Claude Code through symlinks or Windows junctions. There are no checked-in host
-links or duplicated implementations.
+Each [listed skill](../README.md#skills) lives under `.agents/skills/<skill>/`.
+Codex discovers that tree directly. The `npx skills` installer exposes
+complete directories to Claude Code through symlinks or Windows junctions.
+There are no checked-in host links or duplicated implementations.
 
 ## Storage and installation contract
 
@@ -28,6 +28,7 @@ does not automatically resolve sibling dependencies.
 | --- | --- |
 | publish, land | Both share PR publication guidance. Only `land` uses the watcher and merges on request. Standalone autofix depends on host capabilities. |
 | review-change, review-complexity | Change readiness and overengineering remain separate capabilities; specialist references are conditional. |
+| self-review | The author checks their own change before handing it off. Design and complexity skills are optional. |
 | design-architecture, review-architecture | Design generation and assessment remain separate. Optional sibling routing has a direct-analysis fallback. |
 | capture-learning, steward-research | Verified reusable knowledge and reproducible research have distinct destinations and evidence requirements. |
 | orchestrate | One harness-independent workflow, adapting to blocking/background execution, context and workspace isolation, and resumable or one-shot workers. Optional Codex UI metadata contains no execution behavior; no separate host variants are needed. Cross-harness runtime validation remains outstanding. |

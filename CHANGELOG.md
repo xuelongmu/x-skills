@@ -28,6 +28,15 @@ these are not versioned releases. For current installation instructions, see the
   skills can still use diagrams and assess browser evidence directly.
   To remove retired installations, follow the [refresh instructions](README.md#refresh).
 
+## 2026-12-17
+
+### Added
+
+- `self-review`: the author's pass before someone else reviews a change. It checks
+  reuse, root-cause fixes, unread pieces, state modeling, consistent meaning,
+  cost, current conventions, and honest scope and evidence. It fixes what is in
+  scope and turns open design choices into questions for an engineer.
+
 ## 2026-09-13
 
 ### Changed
