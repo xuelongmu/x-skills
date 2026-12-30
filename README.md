@@ -12,7 +12,7 @@ See the [changelog](CHANGELOG.md) for additions, behavior changes, and removals.
 | steward-research | Trace claims to experiments and identify limits on reproduction | `/steward-research` | `steward-research` | canonical |
 | capture-learning | Prevent a verified problem from recurring at its source | `/capture-learning` | `capture-learning` | canonical |
 | review-change | Review a change or PR in a dedicated review phase against intent, design, and verification | `/review-change` | `review-change` | canonical |
-| review-complexity | Audit or simplify overengineering, including complexity accumulating through review fixes | `/review-complexity` | `review-complexity` | canonical |
+| review-complexity | Audit or simplify overengineering, compare implementations of one requirement, or investigate complexity added by review fixes | `/review-complexity` | `review-complexity` | canonical |
 | design-architecture | Explore consequential system choices and recommend a repo-grounded architecture before implementation | `/design-architecture [decision]` | `design-architecture` | canonical |
 | review-architecture | Assess implied commitments and risks before accepting a proposal | `/review-architecture [artifact]` | `review-architecture` | canonical |
 

@@ -1,9 +1,9 @@
 # Skill source layout
 
-All seven skills live once under `.agents/skills/<skill>/`. Codex discovers
-that tree directly; the `npx skills` installer exposes complete directories to
-Claude Code through symlinks or Windows junctions. There are no checked-in host
-links or duplicated implementations.
+Each [listed skill](../README.md#skills) lives under `.agents/skills/<skill>/`.
+Codex discovers that tree directly. The `npx skills` installer exposes
+complete directories to Claude Code through symlinks or Windows junctions.
+There are no checked-in host links or duplicated implementations.
 
 ## Storage and installation contract
 
@@ -40,6 +40,8 @@ it does not waive required evidence or authorization.
 - Architecture decision surfaces, consequence analysis, review lenses, learning
   destination routing, and review complexity references are optional detail.
   Duplicate project-invariant catalogs and mandatory report templates were removed.
+- `review-complexity/references/comparative-review.md` applies only to comparisons
+  of implementations of the same requirement. Both hosts use the same guidance.
 
 Resolve all resources relative to the active skill directory. Store
 executable helpers in `scripts/` and product metadata in `agents/openai.yaml`.
