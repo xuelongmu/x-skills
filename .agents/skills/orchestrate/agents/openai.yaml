@@ -1,4 +1,0 @@
-interface:
-  display_name: "Orchestrate"
-  short_description: "Coordinate ownership, dependencies, and evidence"
-  default_prompt: "Use $orchestrate to lead the authorized workers, resolve dependencies, and verify the shared outcome."

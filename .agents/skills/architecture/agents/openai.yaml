@@ -1,0 +1,4 @@
+interface:
+  display_name: "Architecture"
+  short_description: "Choose a system design or review a proposal"
+  default_prompt: "Use $architecture to recommend a direction for an open decision or assess the supplied proposal at its current stage."

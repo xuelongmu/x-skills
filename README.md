@@ -8,14 +8,11 @@ See the [changelog](CHANGELOG.md) for additions, behavior changes, and removals.
 
 | Skill | What it does | Claude Code | Codex | Source |
 |---|---|---|---|---|
-| orchestrate | Coordinate owners and verify that their work fits together | `/orchestrate` | `orchestrate` | canonical |
+| architecture | Recommend a system design or assess an existing proposal | `/architecture` | `architecture` | canonical |
+| capture-learning | Preserve a verified safeguard where a mistake could recur | `/capture-learning` | `capture-learning` | canonical |
+| review-complexity | Compare implementations or simplify a change while preserving required behavior | `/review-complexity` | `review-complexity` | canonical |
+| self-review | Check your own change before handoff, fix in-scope issues and flag open decisions | `/self-review` | `self-review` | canonical |
 | steward-research | Trace claims to experiments and identify limits on reproduction | `/steward-research` | `steward-research` | canonical |
-| capture-learning | Prevent a verified problem from recurring at its source | `/capture-learning` | `capture-learning` | canonical |
-| review-change | Review a change or PR in a dedicated review phase against intent, design, and verification | `/review-change` | `review-change` | canonical |
-| review-complexity | Audit or simplify overengineering, compare implementations of one requirement, or investigate complexity added by review fixes | `/review-complexity` | `review-complexity` | canonical |
-| self-review | Assess your own change before someone else reviews it, fix what is in scope, and raise open design choices as questions | `/self-review` | `self-review` | canonical |
-| design-architecture | Explore consequential system choices and recommend a repo-grounded architecture before implementation | `/design-architecture [decision]` | `design-architecture` | canonical |
-| review-architecture | Assess implied commitments and risks before accepting a proposal | `/review-architecture [artifact]` | `review-architecture` | canonical |
 
 Each skill can be installed independently.
 
@@ -50,8 +47,9 @@ npx skills@latest update --source xuelongmu/x-skills
 ```
 
 Use `--global` for a global installation. For retired entries still present,
-follow the removal steps below. Use **Install** to add new skills. Restart
-the selected agents after refreshing.
+follow the removal steps below. Use **Install** to select new packages,
+including `architecture` when migrating from either former architecture skill.
+Restart the selected agents after refreshing.
 
 ### Remove or migrate a legacy installation
 
@@ -83,12 +81,11 @@ Skills specify outcomes, meaningful constraints, and non-obvious operational
 knowledge. Agents choose the method and proportionate verification. Supporting
 references load only for the relevant mode or risk.
 
-- Use design to choose an approach and architecture review to challenge a
-  proposal. A recommendation leaves acceptance with the decision owner.
-- Change review assesses readiness. Complexity review asks which parts of
-  the implementation the requirement actually needs.
-- Coordination keeps coupled decisions with one owner. Hosts supply the worker
-  mechanics and the user sets the scope of delegation.
+- Ask `architecture` to choose a direction for an open decision or assess a
+  proposal. A request for a verdict leaves the proposal unchanged.
+- Use `self-review` for the author's own work before handoff. Use
+  `review-complexity` to decide which safeguards a change needs or to
+  compare implementations of one requirement.
 - A regression test can preserve a lesson on its own. Research handoffs must
   distinguish recorded observations from reproducible conclusions.
 

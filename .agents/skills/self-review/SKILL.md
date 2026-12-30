@@ -34,8 +34,8 @@ engineer, each with a recommendation.
 5. Fix what is mechanical and clearly within the request. Report the rest.
 
 At the design stage, before code exists, run checks 1 to 5 against the plan.
-`design-architecture` can help with a consequential open choice when it is
-available.
+For a consequential open choice, use `architecture` if available or assess
+the trade-offs directly.
 
 ## The checks
 
