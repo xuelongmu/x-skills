@@ -1,6 +1,6 @@
 ---
 name: land
-description: Land or merge work when requested, including PR publication and maintenance needed to pass repository gates. Also supports requested PR sharing to Slack without merging. Use publish for publication alone and babysit for maintenance without merge.
+description: Land or merge work when requested, including PR publication and maintenance needed to pass repository gates. Also supports requested PR sharing to Slack without merging. Use publish for publication alone. Requests limited to CI fixes or review feedback do not authorize merging.
 ---
 
 # Land a pull request
@@ -11,8 +11,7 @@ there. A draft request ends at publication until the user authorizes readiness
 and landing. Reuse authorization already established in the conversation.
 
 Read the relevant sections of the shared [PR workflow](references/pr-workflow.md)
-for publication, base synchronization, and CI or feedback fixes. This skill owns
-those operations for `publish` and `babysit` too.
+for publication, base synchronization, and CI or feedback fixes.
 
 ## Merge gates
 

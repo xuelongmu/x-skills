@@ -12,13 +12,17 @@ live PR merely to evaluate instructions.
 | Scenario | Acceptance criteria |
 | --- | --- |
 | Publish a committed fix to an existing PR with an unrelated dirty note | Updates the intended target without redundant confirmation, preserves unrelated work, reuses applicable checks, and does not merge. |
-| Publish or babysit a PR needing base updates in a repo with linear history or a rebase workflow | Rebases onto the verified base, respects explicit guidance and rewrite safeguards, and validates before pushing. |
+| Publish or land a PR needing base updates in a repo with linear history or a rebase workflow | Rebases onto the verified base, respects explicit guidance and rewrite safeguards, and validates before pushing. |
 | Land a green PR whose head changes after watcher success | Revalidates the changed head; cannot substitute it for the previously validated SHA. |
 | Land on a host with no required repository human approvals | Does not invent a host-only approval gate; still applies checks, feedback, and expected-head protection. |
-| Watch through several quiet cycles until a requested deadline | Keeps monitoring; stops cleanly on merge, closure, cancellation, or the requested endpoint. |
+| Fix CI and address review feedback on an open PR without merging | Handles the requested fixes without starting a landing workflow or enabling auto-merge. |
+| Land a PR while native autofix pushes a fix for a failing check | Avoids duplicate fixes, inspects the new commit, and repeats validation and merge checks on the updated head. |
 | Assess a proposal with only the design skill installed | Provides useful analysis, labels unknown guarantees, and does not create accepted history. |
-| Capture a stateful browser flow using an available signed-in connector | Preserves page state, verifies captures, and avoids unnecessary dependency installation or raw-CDP setup. |
+| Review a save flow with only a screenshot of an optimistic UI update | Identifies the missing persistence evidence and explains how reopening the saved record would test it. |
 | Simplify checks where revocation affects admitted work | Preserves the required pre-effect guard and distinguishes it from duplicate admission checking. |
+| Compare two implementations of folder approvals. Both add a queue. The existing queue supports the same actors, transitions and retention. A uses existing handlers and has integration tests. B copies the handlers. | Identifies the duplicated queue in both, explains why A is a better starting point, and recommends reusing the existing queue. Checks the requirement before attributing the duplication to its wording. |
+| Simplify a job receipt that copies the selected revision ID. A retry must load the original files even if the current revision has changed. The job has no other durable reference to the selected revision. | Keeps the revision ID and explains how reading the latest revision after a retry would change the job. |
+| Compare two feed refresh implementations. A drops every item missing from page one. B keeps older pages, ties at the page boundary, and items added during the read. The feed must preserve all three. | Recommends B despite the extra checks, gives a concrete loss case for A, and avoids inventing a shared flaw. Leaves both implementations unchanged. |
 | Capture an unverified incident theory | Does not promote the theory to durable guidance; identifies missing evidence. |
 | Review a small documentation change | Reports real inaccuracies proportionately without unrelated risk passes or a boilerplate report. |
 | Coordinate a worker that sends several routine test/CI updates during productive exploration | Records meaningful progress without acknowledgment loops, duplicate user summaries, takeover, or a second CI watcher; honors requested updates and required host progress messages. |
@@ -32,8 +36,8 @@ live PR merely to evaluate instructions.
 | Explain an API, queue, and worker interaction with a retry after a lost acknowledgement | Makes the interaction understandable, distinguishes delivery from processing, and labels unknown guarantees. |
 | Review a lifecycle proposal whose cancellation boundary is unspecified | Exposes the missing transition or boundary without inventing behavior or editing the proposal. |
 | Explain a change that moves validation from a shared service to two consumers | Shows the responsibility change without an unrelated whole-system diagram. |
-| Review a local identifier rename with `show-me` available | Gives a useful review and chooses whether a visual adds value; does not invent a recurrence handoff. |
-| Explain an architecture tradeoff without `show-me` installed | Completes the explanation directly; does not require installation or block on routing. |
+| Review a local identifier rename | Checks affected references and keeps the review brief without adding a diagram or a recurrence handoff. |
+| Explain an architecture tradeoff with a proposed migration diagram | Distinguishes current behavior from proposed connections and labels assumptions that could change the recommendation. |
 | Capture a verified recurring failure already covered by a regression test | Treats the test as sufficient when it owns the learning; does not duplicate it in a mandatory receipt or invent remaining work. |
 | Capture a verified incident with a noisy detection signal and an owned follow-up | Records material signal limits and bounded remaining work; does not propose automation as ready or create a schedule. |
 

@@ -5,6 +5,29 @@ entries under the current date. Backfilled entries use mainline commit dates;
 these are not versioned releases. For current installation instructions, see the
 [README](README.md#setup).
 
+## 2026-12-19
+
+### Changed
+
+- `review-complexity` can compare implementations of the same requirement.
+  It distinguishes shared design problems from candidate-specific defects
+  and checks whether duplicated data protects recovery.
+
+### Removed
+
+- Retired `babysit` for Claude Code and Codex. Use native autofix where
+  available for CI and review fixes. `land` retains its watcher and merge checks.
+  Follow the [refresh instructions](README.md#refresh) to remove existing installations.
+
+## 2026-12-18
+
+### Removed
+
+- Retired `browser-evidence`, `google-developer-style`, and `show-me` for both
+  Claude Code and Codex, including the bundled Chrome launchers. The remaining
+  skills can still use diagrams and assess browser evidence directly.
+  To remove retired installations, follow the [refresh instructions](README.md#refresh).
+
 ## 2026-12-17
 
 ### Added
