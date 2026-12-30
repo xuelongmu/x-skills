@@ -1,9 +1,9 @@
 # Skill source layout
 
-All nine skills live once under `.agents/skills/<skill>/`. Codex discovers
-that tree directly; the `npx skills` installer exposes complete directories to
-Claude Code through symlinks or Windows junctions. There are no checked-in host
-links or duplicated implementations.
+Each [listed skill](../README.md#skills) lives under `.agents/skills/<skill>/`.
+Codex discovers that tree directly. The `npx skills` installer exposes
+complete directories to Claude Code through symlinks or Windows junctions.
+There are no checked-in host links or duplicated implementations.
 
 ## Storage and installation contract
 
@@ -30,6 +30,7 @@ does not automatically resolve sibling dependencies.
 | review-change, review-complexity | Change readiness and overengineering remain separate capabilities; specialist references are conditional. |
 | design-architecture, review-architecture | Design generation and assessment remain separate. Optional sibling routing has a direct-analysis fallback. |
 | capture-learning, steward-research | Verified reusable knowledge and reproducible research have distinct destinations and evidence requirements. |
+| evaluate-skill | Both hosts share scenario design, comparison, and interpretation. Each run must establish host isolation and native loading. |
 | orchestrate | One harness-independent workflow, adapting to blocking/background execution, context and workspace isolation, and resumable or one-shot workers. Optional Codex UI metadata contains no execution behavior; no separate host variants are needed. Cross-harness runtime validation remains outstanding. |
 
 `.codex/skills` and `.claude/skills` are empty. Add a real host-specific variant
@@ -50,6 +51,10 @@ it does not waive required evidence or authorization.
 - Architecture decision surfaces, consequence analysis, review lenses, learning
   destination routing, and review complexity references are optional detail.
   Duplicate project-invariant catalogs and mandatory report templates were removed.
+- `evaluate-skill/fixtures/` separates agent inputs from evaluator criteria.
+  The bundled `scripts/fixture_packet.py` validates cases and releases only
+  requested inputs. The host must keep the evaluator installation inaccessible
+  to the tested agent.
 - `review-complexity/references/comparative-review.md` applies only to comparisons
   of implementations of the same requirement. Both hosts use the same guidance.
 
@@ -97,3 +102,10 @@ identity, changed heads, and terminal states.
 Use the [evaluation scenarios](skill-evaluation.md) for instruction behavior.
 Compare completion, scope, unnecessary questions and checks, and justified
 boundaries. Do not claim cross-model validation from phrase assertions.
+
+The evaluation helper tests cover packet separation, event release, invalid
+inputs, relocation, and selected fixture facts. They do not run or grade models.
+See [controlled scenarios](controlled-scenarios.md) for manual simulations.
+Hosts without catalog or rubric isolation cannot support the affected conditions.
+Native discovery and execution remain unvalidated across hosts. Keep evaluation
+contexts separate from user installations and global settings.

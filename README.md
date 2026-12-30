@@ -14,6 +14,7 @@ See the [changelog](CHANGELOG.md) for additions, behavior changes, and removals.
 | steward-research | Audit or organize research for reproducibility and handoff | `/steward-research` | `steward-research` | canonical |
 | capture-learning | Preserve a verified reusable constraint worth retaining to prevent recurrence | `/capture-learning` | `capture-learning` | canonical |
 | review-change | Review a change or PR in a dedicated review phase against intent, design, and verification | `/review-change` | `review-change` | canonical |
+| evaluate-skill | Author scenarios, compare skill conditions, and interpret benefit, regressions, and overhead | `/evaluate-skill` | `evaluate-skill` | canonical |
 | review-complexity | Audit or simplify overengineering, compare implementations of one requirement, or investigate complexity added by review fixes | `/review-complexity` | `review-complexity` | canonical |
 | design-architecture | Explore consequential system choices and recommend a repo-grounded architecture before implementation | `/design-architecture [decision]` | `design-architecture` | canonical |
 | review-architecture | Review a design proposal or ADR draft and return an evidence-backed architecture verdict | `/review-architecture [artifact]` | `review-architecture` | canonical |
@@ -132,6 +133,11 @@ Recurrence checks also draw on HumanLayer's
 [design-control-loop](https://github.com/humanlayer/skills/blob/3c2629142c5d437428269b1b722b08c0b87f574d/plugins/design-control-loop/skills/design-control-loop/SKILL.md)
 and [build-iterated-agentic-loop](https://github.com/humanlayer/skills/blob/3c2629142c5d437428269b1b722b08c0b87f574d/plugins/build-iterated-agentic-loop/skills/build-iterated-agentic-loop/SKILL.md).
 These inform the guidance; they do not add an autonomous workflow.
+
+Use [evaluate-skill](.agents/skills/evaluate-skill/SKILL.md) to design scenarios,
+compare revisions, and measure discovery separately from instruction quality.
+The [controlled scenarios](docs/controlled-scenarios.md) and bundled fixtures
+support simulated decisions. The packet helper does not isolate or run models.
 
 See [evaluation scenarios](docs/skill-evaluation.md) for checking behavior after
 instruction changes. Structural checks do not prove agent behavior.

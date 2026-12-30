@@ -5,6 +5,14 @@ entries under the current date. Backfilled entries use mainline commit dates;
 these are not versioned releases. For current installation instructions, see the
 [README](README.md#setup).
 
+## 2026-12-29
+
+### Added
+
+- `evaluate-skill` provides controlled comparisons, eight decision fixtures,
+  and a packet helper for manual simulations. The [scenario guide](docs/controlled-scenarios.md)
+  separates agent inputs from evaluation criteria.
+
 ## 2026-12-19
 
 ### Changed
