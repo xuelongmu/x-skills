@@ -1,4 +1,0 @@
-interface:
-  display_name: "Review Change"
-  short_description: "Verify change readiness and challenge suspected defects"
-  default_prompt: "Use $review-change to review the change against its intent, test suspected defects, and report readiness without edits."

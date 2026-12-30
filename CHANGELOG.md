@@ -5,6 +5,23 @@ entries under the current date. Backfilled entries use mainline commit dates;
 these are not versioned releases. For current installation instructions, see the
 [README](README.md#setup).
 
+## 2026-12-30
+
+### Changed
+
+- Combined `design-architecture` and `review-architecture` into `architecture`
+  for both hosts. Ask for a design recommendation or a report-only verdict.
+- Shortened `capture-learning` around the evidence needed to prevent recurrence.
+  An existing safeguard may already cover the problem.
+
+### Removed
+
+- Retired `orchestrate` and `review-change`. The author can still use
+  `self-review` before handing off their own changes.
+- Use [the installer](README.md#install) to select `architecture`, then
+  [remove](README.md#remove-or-migrate-a-legacy-installation) the old packages
+  in their original scope. An update alone may leave old entries installed.
+
 ## 2026-12-19
 
 ### Changed

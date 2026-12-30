@@ -23,11 +23,11 @@ This topology was checked against `vercel-labs/skills` 1.5.23 at
 
 | Skills | Canonical ownership |
 | --- | --- |
-| review-change, review-complexity | Change readiness and overengineering remain separate capabilities; specialist references are conditional. |
-| self-review | The author checks their own change before handing it off. Design and complexity skills are optional. |
-| design-architecture, review-architecture | Design generation and assessment remain separate. Optional sibling routing has a direct-analysis fallback. |
-| capture-learning, steward-research | Verified reusable knowledge and reproducible research have distinct destinations and evidence requirements. |
-| orchestrate | One harness-independent workflow, adapting to blocking/background execution, context and workspace isolation, and resumable or one-shot workers. Optional Codex UI metadata contains no execution behavior; no separate host variants are needed. Cross-harness runtime validation remains outstanding. |
+| architecture | One package handles open decisions and report-only proposal reviews. The requested outcome determines which guidance applies on both hosts. |
+| capture-learning | The test or document that owns the behavior also owns the safeguard. |
+| review-complexity | Simplification and comparison share the same requirement and safety checks. |
+| self-review | The author checks their own change before handing it off. Architecture and complexity guidance are optional. |
+| steward-research | Research handoffs preserve provenance and distinguish observation from reproduction. |
 
 `.codex/skills` and `.claude/skills` are empty. Add a real host-specific variant
 only when instructions or lifecycle meaningfully differ. Capability selection
@@ -38,9 +38,10 @@ it does not waive required evidence or authorization.
 
 ## Bundled resources
 
-- Architecture decision surfaces, consequence analysis, review lenses, learning
-  destination routing, and review complexity references are optional detail.
-  Duplicate project-invariant catalogs and mandatory report templates were removed.
+- `architecture/references/` contains design comparisons, decision surfaces,
+  and review lenses. Both modes work without any other package.
+- `capture-learning/references/` helps locate the owner of a safeguard.
+  `self-review/references/` expands the author's checks.
 - `review-complexity/references/comparative-review.md` applies only to comparisons
   of implementations of the same requirement. Both hosts use the same guidance.
 
@@ -50,8 +51,8 @@ Every `SKILL.md` uses only Agent Skills standard frontmatter.
 
 ## Validation
 
-Repository tests cover skill metadata, source layout, and bundled-resource links. Installation, updates, host links, and removal belong to
-`npx skills`; this repository does not maintain an installer lifecycle test.
+Repository tests cover skill metadata, source layout, and bundled-resource
+links. Installation, updates, host links, and removal belong to `npx skills`.
 Review installation and migration guidance for accuracy without locking its
 wording or command formatting in tests.
 
@@ -73,7 +74,7 @@ types that it does not enforce, canonical source ownership, and Codex
 To run only the upstream validator for one skill:
 
 ```bash
-uv run --no-project --with-requirements tests/requirements.txt skills-ref validate .agents/skills/review-change
+uv run --no-project --with-requirements tests/requirements.txt skills-ref validate .agents/skills/architecture
 ```
 
 This standalone command does not run the local checks described above.
