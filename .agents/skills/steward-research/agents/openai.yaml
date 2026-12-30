@@ -1,4 +1,4 @@
 interface:
   display_name: "Research Repository Steward"
-  short_description: "Make research repositories reproducible"
-  default_prompt: "Use $steward-research to organize this research repository for reproducibility and safe handoff."
+  short_description: "Trace research claims to reproducible evidence"
+  default_prompt: "Use $steward-research to audit which claims the recorded runs support and identify what a handoff still needs."

@@ -1,4 +1,4 @@
 interface:
   display_name: "Review Architecture"
-  short_description: "Review consequential design proposals"
-  default_prompt: "Use $review-architecture to review this proposal against the real repository and report an evidence-backed verdict."
+  short_description: "Challenge hidden commitments in a proposed design"
+  default_prompt: "Use $review-architecture to assess whether this proposal can advance and show which commitments or unknowns affect the verdict."

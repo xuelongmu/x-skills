@@ -28,12 +28,13 @@ def missing_resources(root: Path) -> list[str]:
 
 class SkillResourceTests(unittest.TestCase):
     def test_resources_resolve_after_relocated_installation(self) -> None:
-        # The same canonical directories install under either host's layout.
-        # Include siblings because publish uses land's PR workflow.
-        with tempfile.TemporaryDirectory() as directory:
-            relocated = Path(directory) / "installation with spaces" / "skills"
-            shutil.copytree(SKILLS, relocated)
-            self.assertEqual(missing_resources(relocated), [])
+        for skill in SKILLS.iterdir():
+            if not skill.is_dir():
+                continue
+            with self.subTest(skill=skill.name), tempfile.TemporaryDirectory() as directory:
+                relocated = Path(directory) / "installation with spaces" / "skills" / skill.name
+                shutil.copytree(skill, relocated)
+                self.assertEqual(missing_resources(relocated), [])
 
     def test_audit_detects_a_missing_relative_resource(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
