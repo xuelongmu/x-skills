@@ -28,10 +28,10 @@ equivalent tool/helper capabilities, including the same script versions through
 neutral access that does not expose the target instructions. If this cannot be
 done, report a package comparison instead or mark the requested comparison invalid.
 
-Inspect sibling imports before claiming ablation. For example, `publish` and
-`babysit` use resources owned by `land`. Retaining a sibling that teaches the same
-behavior measures incremental value within that catalog, not the absence of the
-behavior. Removing it changes the treatment. State the confound or select a valid
+Inspect sibling imports before claiming ablation. Two skills may load the same
+workflow from a shared reference. Keeping a sibling that teaches the same behavior
+measures the target's incremental value within that catalog. Removing the sibling
+changes the treatment. State the confound or select a valid
 alternative, such as a declared multi-skill package comparison. Do not quietly
 vary dependencies or tools to produce a cleaner result.
 

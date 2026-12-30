@@ -29,7 +29,7 @@ def missing_resources(root: Path) -> list[str]:
 class SkillResourceTests(unittest.TestCase):
     def test_resources_resolve_after_relocated_installation(self) -> None:
         # The same canonical directories install under either host's layout.
-        # Include siblings because publication and babysitting depend on land.
+        # Include siblings because publish uses land's PR workflow.
         with tempfile.TemporaryDirectory() as directory:
             relocated = Path(directory) / "installation with spaces" / "skills"
             shutil.copytree(SKILLS, relocated)

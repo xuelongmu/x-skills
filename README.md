@@ -2,34 +2,29 @@
 
 Portable workflow skills for Claude Code and Codex.
 
+See the [changelog](CHANGELOG.md) for additions, behavior changes, and removals.
+
 ## Skills
 
 | Skill | What it does | Claude Code | Codex | Source |
 |---|---|---|---|---|
 | publish | Publish intended changes to a new or existing PR | `/publish` | `publish` | canonical |
-| babysit | Keep the PR ready without merging: fix CI, address review comments, and sync the base branch | `/babysit` | `babysit` | canonical |
-| land | Open or share a PR, keep it healthy, and merge once checks and feedback gates pass | `/land` | `land` | canonical |
-| orchestrate | Lead delegated work through bounded milestones, selective updates, and human review checkpoints | `/orchestrate` | `orchestrate` | canonical |
-| prompt-agent-orchestrator | Draft and validate multi-issue Agent Orchestrator project prompts | `/prompt-agent-orchestrator <brief>` | `prompt-agent-orchestrator` | canonical |
-| drive-agent-orchestrator | Operate Agent Orchestrator: preflight, spawn/supervise workers and orchestrators, monitor sessions | `/drive-agent-orchestrator` | `drive-agent-orchestrator` | canonical |
-| browser-evidence | Drive a running app, verify a flow, and capture browser-visible evidence | `/browser-evidence` | `browser-evidence` | canonical |
-| steward-research | Organize research repositories for reproducibility and safe handoff | `/steward-research` | `steward-research` | canonical |
-| capture-learning | Route a verified reusable learning to its owning repository authority | `/capture-learning` | `capture-learning` | canonical |
+| land | Carry requested landing through merge, or handle requested PR sharing to Slack | `/land` | `land` | canonical |
+| orchestrate | Lead delegated tasks and workers toward a shared outcome | `/orchestrate` | `orchestrate` | canonical |
+| steward-research | Audit or organize research for reproducibility and handoff | `/steward-research` | `steward-research` | canonical |
+| capture-learning | Preserve a verified reusable constraint worth retaining to prevent recurrence | `/capture-learning` | `capture-learning` | canonical |
+| review-change | Review a change or PR in a dedicated review phase against intent, design, and verification | `/review-change` | `review-change` | canonical |
 | evaluate-skill | Author scenarios, compare skill conditions, and interpret benefit, regressions, and overhead | `/evaluate-skill` | `evaluate-skill` | canonical |
-| review-change | Review a change against intent, resulting design, verification, and diff-selected risks | `/review-change` | `review-change` | canonical |
-| review-complexity | Audit overengineering and review-driven complexity without changing accepted behavior | `/review-complexity` | `review-complexity` | canonical |
-| google-developer-style | Draft, revise, or review clear, accessible developer documentation using distilled Google-style guidance | `/google-developer-style [documentation or path]` | `google-developer-style` | canonical |
+| review-complexity | Audit or simplify overengineering, compare implementations of one requirement, or investigate complexity added by review fixes | `/review-complexity` | `review-complexity` | canonical |
 | design-architecture | Explore consequential system choices and recommend a repo-grounded architecture before implementation | `/design-architecture [decision]` | `design-architecture` | canonical |
 | review-architecture | Review a design proposal or ADR draft and return an evidence-backed architecture verdict | `/review-architecture [artifact]` | `review-architecture` | canonical |
-| show-me | Explain technical relationships visually | `/show-me [question]` | `show-me` | canonical |
 
-- `babysit` never merges, enables auto-merge, or deletes branches. `land` can
-  publish a missing PR and is the only skill that merges.
-- `publish` and `babysit` share operational references owned by `land`.
-  Select `land` alongside either skill in the installer, in the same scope;
-  the CLI does not automatically install sibling dependencies.
-- Continuous `babysit` follows the requested duration or completion condition and
-  uses the current host's recurring facility. Quiet cycles do not end monitoring.
+- `publish` stops after creating or updating the PR. Install `land` in the same
+  scope for its shared PR workflow. The CLI does not install dependencies
+  automatically.
+- For CI fixes and review feedback without merging, use your host's native
+  autofix feature where available or ask the agent to handle the specific fixes.
+- `land` can publish a missing PR. Only a landing request authorizes merging.
 - `land` includes the former `publish-slack` workflow. Ask it to share the PR in
   Slack to create a draft with the Vercel preview; ask explicitly to send when
   a draft is not desired.
@@ -105,21 +100,16 @@ Skills specify outcomes, meaningful constraints, and non-obvious operational
 knowledge. Agents choose the method and proportionate verification. Supporting
 references load only for the relevant mode or risk.
 
-- `land` owns shared PR publication and maintenance operations, plus the
-  deterministic watcher. `publish` stops at publication; `babysit` maintains
-  readiness; only a landing request authorizes merging.
+- `publish` and `land` share publication and base synchronization guidance.
+  Only `land` uses the PR watcher to verify readiness before merging.
 - Required approvals, merge methods, and branch cleanup follow the target
   repository and user on every host. Base synchronization preserves shared
   history by default; an authorized rebase uses `--force-with-lease`.
 - The watcher keeps its 30-second polling and 15-minute feedback grace defaults.
   Its [contract](.agents/skills/land/references/watcher.md) documents overrides,
   exit codes, and the validated head that must be passed to merging.
-- Native autofix can own remediation without creating a second loop. Readiness
-  notifications use current-head evidence and monitor state, not bot reactions
-  or repository labels. A closed unmerged PR is terminal, not ready.
-- Browser control follows the active capability's schemas. Optional raw-CDP
-  launchers live under `browser-evidence/scripts/`; a working connector never
-  requires loading them.
+- When native autofix pushes a commit, `land` inspects the change and repeats
+  validation on the new head without starting a second fix loop.
 - Review and architecture skills preserve distinct user intents without
   requiring a fixed series of passes or reports. Missing optional sibling skills
   do not block assessment. Design recommendations do not create accepted ADRs.
@@ -129,32 +119,25 @@ references load only for the relevant mode or risk.
   harnesses; it adapts to blocking, background, or non-resumable workers without
   requiring a particular tool API. `agents/openai.yaml` is optional Codex UI
   metadata, not an execution dependency. Other harnesses have not been runtime-tested.
-  The AO skills own service-specific prompt contracts and operations; none
-  authorizes delegation or external changes beyond the user's request.
+  The skill does not authorize delegation or external changes beyond the user's
+  request.
 - Reusable learnings belong in their owning test, contract, runbook, or skill.
   Avoid general advice and duplicated rules.
-- `evaluate-skill` supports scenario authoring, controlled comparisons, revision
-  assessment, and interpretation independently. Baseline, discoverable, and
-  explicitly loaded conditions separate instruction value from discovery.
-  Bundled fixtures and a Python standard-library packet helper support manual
-  simulated decisions; no isolated live model runner is bundled. Criteria must
-  be inaccessible to the tested agent. See its
-  [workflow and fixtures](.agents/skills/evaluate-skill/SKILL.md).
-- `show-me` owns visual format selection. Architecture, review, and learning
-  skills can use it when helpful, but still work without it installed. Recurring
-  learnings need useful checks and follow-ups, not a mandatory handoff form.
 
 The review and learning workflows synthesize ideas from immutable snapshots of
 [Compound Engineering](https://github.com/everyinc/compound-engineering-plugin/tree/5f5bc6b96518c69decdec955b353f49631f921da),
 [Matt Pocock's skills](https://github.com/mattpocock/skills/tree/6654f6b60cd9d5be8b54c6fafe44346dabeb3b76),
 and [Addy Osmani's agent-skills](https://github.com/addyosmani/agent-skills/tree/d2c37ef6225dd8726cdd369a8030307f48592d26).
-The Google style skill is a CC BY 4.0 synthesis of the Google guide.
 
-Visual guidance and recurrence checks also draw on immutable HumanLayer snapshots:
-[show-me](https://github.com/humanlayer/skills/blob/3c2629142c5d437428269b1b722b08c0b87f574d/plugins/show-me/skills/show-me/SKILL.md),
-[design-control-loop](https://github.com/humanlayer/skills/blob/3c2629142c5d437428269b1b722b08c0b87f574d/plugins/design-control-loop/skills/design-control-loop/SKILL.md),
+Recurrence checks also draw on HumanLayer's
+[design-control-loop](https://github.com/humanlayer/skills/blob/3c2629142c5d437428269b1b722b08c0b87f574d/plugins/design-control-loop/skills/design-control-loop/SKILL.md)
 and [build-iterated-agentic-loop](https://github.com/humanlayer/skills/blob/3c2629142c5d437428269b1b722b08c0b87f574d/plugins/build-iterated-agentic-loop/skills/build-iterated-agentic-loop/SKILL.md).
 These inform the guidance; they do not add an autonomous workflow.
+
+Use [evaluate-skill](.agents/skills/evaluate-skill/SKILL.md) to design scenarios,
+compare revisions, and measure discovery separately from instruction quality.
+The [controlled scenarios](docs/controlled-scenarios.md) and bundled fixtures
+support simulated decisions. The packet helper does not isolate or run models.
 
 See [evaluation scenarios](docs/skill-evaluation.md) for checking behavior after
 instruction changes. Structural checks do not prove agent behavior.

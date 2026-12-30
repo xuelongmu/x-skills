@@ -1,9 +1,9 @@
 # Skill source layout
 
-All sixteen skills live once under `.agents/skills/<skill>/`. Codex discovers
-that tree directly; the `npx skills` installer exposes complete directories to
-Claude Code through symlinks or Windows junctions. There are no checked-in host
-links or duplicated implementations.
+Each [listed skill](../README.md#skills) lives under `.agents/skills/<skill>/`.
+Codex discovers that tree directly. The `npx skills` installer exposes
+complete directories to Claude Code through symlinks or Windows junctions.
+There are no checked-in host links or duplicated implementations.
 
 ## Storage and installation contract
 
@@ -19,23 +19,19 @@ used by another host.
 
 This topology was checked against `vercel-labs/skills` 1.5.23 at
 [revision 435076e](https://github.com/vercel-labs/skills/tree/435076e78988e1e6ec40d00b0b1d76bdbbc5419a).
-The installer does not automatically resolve sibling dependencies: select
-`land` in the same scope when installing `publish` or `babysit`.
+When installing `publish`, select `land` in the same scope because the installer
+does not automatically resolve sibling dependencies.
 
 ## Ownership audit
 
 | Skills | Canonical ownership |
 | --- | --- |
-| publish, babysit, land | Three user intents; shared PR operations and watcher contract belong to land. Only landing authorizes merge. |
-| browser-evidence | Evidence criteria are portable; the active host owns browser selection and tool protocols. Platform launchers are optional scripts. |
+| publish, land | Both share PR publication guidance. Only `land` uses the watcher and merges on request. Standalone autofix depends on host capabilities. |
 | review-change, review-complexity | Change readiness and overengineering remain separate capabilities; specialist references are conditional. |
 | design-architecture, review-architecture | Design generation and assessment remain separate. Optional sibling routing has a direct-analysis fallback. |
 | capture-learning, steward-research | Verified reusable knowledge and reproducible research have distinct destinations and evidence requirements. |
-| evaluate-skill | Canonical scenario design, controlled comparison, and interpretation. Bundled decision fixtures and a standard-library packet helper are portable; host isolation and native loading must be established per run. No live runner or host-specific variant is supplied. |
-| prompt-agent-orchestrator, drive-agent-orchestrator | Prompt authoring and live AO operation remain separate. AO-specific contracts justify detailed guidance. |
+| evaluate-skill | Both hosts share scenario design, comparison, and interpretation. Each run must establish host isolation and native loading. |
 | orchestrate | One harness-independent workflow, adapting to blocking/background execution, context and workspace isolation, and resumable or one-shot workers. Optional Codex UI metadata contains no execution behavior; no separate host variants are needed. Cross-harness runtime validation remains outstanding. |
-| google-developer-style | A deliberate house style shared across hosts, with CC BY 4.0 attribution. |
-| show-me | Visual guidance and evidence labeling; the agent chooses valuable formats and detail. Callers retain scope and authority; the host supplies rendering capabilities. |
 
 `.codex/skills` and `.claude/skills` are empty. Add a real host-specific variant
 only when instructions or lifecycle meaningfully differ. Capability selection
@@ -47,25 +43,20 @@ it does not waive required evidence or authorization.
 ## Bundled resources
 
 - `land/references/pr-workflow.md` owns publication and maintenance mechanics.
-  `publish` and `babysit` link to it relative to their active directories.
+  `publish` links to it relative to its active directory.
+  Repository merge/rebase conventions are shared across hosts.
 - `land/scripts/land_watch.py` remains the deterministic PR watcher.
   `land/references/watcher.md` defines its invocation and readiness contract.
 - `land/references/slack.md` loads only for requested PR sharing.
-- `evaluate-skill/fixtures/` owns the repeatable decision cases, with agent inputs
-  and evaluator criteria in separate files. `scripts/fixture_packet.py` validates
-  cases and emits only released inputs relative to the installed skill directory.
-  The evaluator installation must be inaccessible to the tested agent; the helper
-  is not an isolation boundary. Larger manual scenarios remain in
-  [skill evaluation](skill-evaluation.md), which links migrated cases to that
-  authority instead of duplicating their facts.
-- `browser-evidence/scripts/launch-chrome.ps1` and `launch-chrome.sh` contain
-  the former inline fallback launchers. Browser fallbacks explain use and cleanup.
 - Architecture decision surfaces, consequence analysis, review lenses, learning
   destination routing, and review complexity references are optional detail.
   Duplicate project-invariant catalogs and mandatory report templates were removed.
-- `show-me` is an optional sibling for architecture, review, and learning skills,
-  not a bundled reference or required dependency. Callers explain directly when
-  it is absent; visual selection rules live only in `show-me`.
+- `evaluate-skill/fixtures/` separates agent inputs from evaluator criteria.
+  The bundled `scripts/fixture_packet.py` validates cases and releases only
+  requested inputs. The host must keep the evaluator installation inaccessible
+  to the tested agent.
+- `review-complexity/references/comparative-review.md` applies only to comparisons
+  of implementations of the same requirement. Both hosts use the same guidance.
 
 Resolve all resources relative to the active skill directory. Run the watcher
 from the target PR repository so its checkout context is correct. Store
@@ -107,18 +98,14 @@ The resource audit checks relative links, including sibling links under a reloca
 installation. It does not enforce prose, report headings, or a fixed process.
 The watcher tests retain executable coverage of feedback, CI, selected-host
 identity, changed heads, and terminal states.
-The evaluation helper tests cover packet separation, event release, invalid inputs,
-relocation, and selected fixture code facts. They do not run or grade models.
-Manual simulated decisions are supported on skill-capable hosts with adequate
-isolation; hosts that cannot isolate the catalog or rubric cannot support the
-corresponding condition. Native discovery and execution remain unvalidated across
-hosts. Use only `npx skills` for distribution as described above; constructing an
-evaluation context must not alter a user's installed skills or global settings.
-
-After changing launcher code, validate shell syntax and exercise the launcher on
-its supported platform in task-local scratch space, verifying endpoint ownership
-and cleanup. A syntax check on a different OS is not runtime coverage.
 
 Use the [evaluation scenarios](skill-evaluation.md) for instruction behavior.
 Compare completion, scope, unnecessary questions and checks, and justified
 boundaries. Do not claim cross-model validation from phrase assertions.
+
+The evaluation helper tests cover packet separation, event release, invalid
+inputs, relocation, and selected fixture facts. They do not run or grade models.
+See [controlled scenarios](controlled-scenarios.md) for manual simulations.
+Hosts without catalog or rubric isolation cannot support the affected conditions.
+Native discovery and execution remain unvalidated across hosts. Keep evaluation
+contexts separate from user installations and global settings.
